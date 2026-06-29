@@ -2,13 +2,12 @@ package ru.yandex.practicum.tests;
 
 import ru.yandex.practicum.api.UserClient;
 import io.restassured.response.Response;
-import ru.yandex.practicum.model.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.yandex.practicum.model.UserCreds;
-import ru.yandex.practicum.pages.LoginPage;
+import ru.yandex.practicum.pages.SignInPage;
 import ru.yandex.practicum.pages.SignUpPage;
 import ru.yandex.practicum.utils.BaseTest;
 
@@ -23,7 +22,7 @@ public class SignUpTest extends BaseTest {
     private static final String PASSWORD = "test321";
     private static final String INCORRECT_PASSWORD = "test";
 
-    private LoginPage loginPage;
+    private SignInPage signInPage;
     private SignUpPage signUpPage;
     private UserClient userClient;
 
@@ -44,8 +43,8 @@ public class SignUpTest extends BaseTest {
 
         signUpPage.signUp(NAME, email, PASSWORD);
 
-        loginPage = page(LoginPage.class);
-        assertTrue(loginPage.isLoginPageLoaded());
+        signInPage = page(SignInPage.class);
+        assertTrue(signInPage.isLoginPageLoaded());
     }
 
     @Test
@@ -56,7 +55,6 @@ public class SignUpTest extends BaseTest {
                         SignUpPage.class);
 
         signUpPage.signUp(NAME, email, INCORRECT_PASSWORD);
-        signUpPage.clickSignUpButton();
 
         signUpPage.shouldHavePasswordError();
     }

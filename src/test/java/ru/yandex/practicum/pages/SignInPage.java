@@ -1,24 +1,20 @@
 package ru.yandex.practicum.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
 
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$x;
 
-public class LoginPage {
+public class SignInPage {
 
     // Локатор почты
-    @FindBy(how = How.XPATH, using = "//label[text()='Email']/following-sibling::input")
-    private SelenideElement emailField;
+    private final SelenideElement emailField = $x("//label[text()='Email']/following-sibling::input");
 
     // Локатор пароля
-    @FindBy(how = How.XPATH, using = "//label[text()='Пароль']/following-sibling::input")
-    private SelenideElement passwordField;
+    private final SelenideElement passwordField = $x("//label[text()='Пароль']/following-sibling::input");
 
     // Локатор кнопки входа
-    @FindBy(how = How.XPATH, using = ".//button[text()='Войти']")
-    private SelenideElement signInButton;
+    private final SelenideElement signInButton = $x(".//button[text()='Войти']");
 
     public void setEmailField(String email) {
         emailField.setValue(email);
@@ -32,7 +28,7 @@ public class LoginPage {
         signInButton.click();
     }
 
-    public void singIn(String email, String password) {
+    public void signIn(String email, String password) {
         setEmailField(email);
         setPasswordField(password);
         clickSignInButton();

@@ -2,29 +2,30 @@ package ru.yandex.practicum.pages;
 
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$x;
 
 public class SignUpPage {
 
     // Локатор имени
-    @FindBy(how = How.XPATH, using = "//label[text()='Имя']/following-sibling::input")
-    private SelenideElement nameField;
+    private final SelenideElement nameField = $x("//label[text()='Имя']/following-sibling::input");
 
     // Локатор почты
-    @FindBy(how = How.XPATH, using = "//label[text()='Email']/following-sibling::input")
-    private SelenideElement emailField;
+    private final SelenideElement emailField = $x("//label[text()='Email']/following-sibling::input");
 
     // Локатор пароля
-    @FindBy(how = How.XPATH, using = "//label[text()='Пароль']/following-sibling::input")
-    private SelenideElement passwordField;
+    private final SelenideElement passwordField = $x("//label[text()='Пароль']/following-sibling::input");
 
     // Локатор для кнопки регистрации
-    @FindBy(how = How.XPATH, using = ".//button[text()='Зарегистрироваться']")
-    private SelenideElement signUpButton;
+    private final SelenideElement signUpButton = $x(".//button[text()='Зарегистрироваться']");
 
-    @FindBy(how = How.XPATH, using = ".//p[text()='Некорректный пароль']")
-    private SelenideElement errorText;
+    // Локатор для ссылки войти на экране регистрации
+    private final SelenideElement signInLink = $(By.linkText("Войти"));
+
+    // Локатор текста ошибки
+    private final SelenideElement errorText = $x(".//p[text()='Некорректный пароль']");
 
     public void setNameField(String name) {
         nameField.setValue(name);
@@ -47,6 +48,10 @@ public class SignUpPage {
         setEmailField(email);
         setPasswordField(password);
         clickSignUpButton();
+    }
+
+    public void clickSignInLink() {
+        signInLink.click();
     }
 
     public void shouldHavePasswordError() {
