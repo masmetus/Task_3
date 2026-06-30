@@ -14,7 +14,6 @@ public class ConstructorTest extends BaseTest {
 
     @BeforeEach
     public void setUp() {
-        super.setUp();
         homePage = open("https://qa-stellarburgers.education-services.ru",
                 HomePage.class);
     }

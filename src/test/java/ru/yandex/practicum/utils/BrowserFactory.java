@@ -5,29 +5,28 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import java.io.File;
+
 public class BrowserFactory {
 
-    private static final String YANDEX_PATH =
-            "C:\\Users\\masmetus\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe";
-
     public static WebDriver getDriver(String browser) {
-
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
+        options.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--remote-allow-origins=*");
 
-        if ("yandex".equalsIgnoreCase(browser)) {
+        switch (browser.toLowerCase()) {
+            case "yandex":
+                String driverPath = new File("src/test/resources/drivers/yandexdriver.exe").getAbsolutePath();
+                System.setProperty("webdriver.chrome.driver", driverPath);
 
-            WebDriverManager.chromedriver()
-                    .driverVersion("148.0.7778.178")
-                    .setup();
 
-            options.setBinary(YANDEX_PATH);
+                String yandexPath = "C:\\Users\\" + System.getProperty("user.name") + "\\AppData\\Local\\Yandex\\YandexBrowser\\Application\\browser.exe";
+                options.setBinary(yandexPath);
 
-        } else {
+                return new ChromeDriver(options);
 
-            WebDriverManager.chromedriver().setup();
+            default:
+                WebDriverManager.chromedriver().setup();
+                return new ChromeDriver(options);
         }
-
-        return new ChromeDriver(options);
     }
 }

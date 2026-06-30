@@ -30,7 +30,6 @@ public class NavigationTest extends BaseTest {
 
     @BeforeEach
     public void setUp() {
-        super.setUp();
         userClient = new UserClient();
         createUserAndLogin();
     }

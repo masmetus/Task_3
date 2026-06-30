@@ -29,7 +29,6 @@ public class SignUpTest extends BaseTest {
 
     @BeforeEach
     public void setUp() {
-        super.setUp();
         userClient = new UserClient();
         email = "test" + System.currentTimeMillis() + "@test.test";
     }

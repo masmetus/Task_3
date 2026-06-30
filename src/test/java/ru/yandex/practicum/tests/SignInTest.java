@@ -29,8 +29,6 @@ public class SignInTest extends BaseTest {
 
     @BeforeEach
     public void setUp() {
-        super.setUp();
-
         userClient = new UserClient();
         email = "test" + System.currentTimeMillis() + "@test.test";
         user = new User(email, PASSWORD, NAME);
